@@ -11,9 +11,8 @@
 
 ## More About Me
 
-- [Porfolio](https://snesjhon.com) - It looks like my github, but shows a bit more.
-- [World](https://snesjhon.world) - All thing snesjhon
-- [Recommendations](https://snesjhon.world/recommendations) - Evergreen list of recommended resources that I’ve found helpful.
+- [snesjhon.com](https://snesjhon.com) - My corner of the internet
+- [Recommendations](https://snesjhon.com/recs) - Evergreen list of recommended resources that I’ve found helpful.
 
 ## Current Interests
 
