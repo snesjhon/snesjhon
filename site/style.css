@@ -103,14 +103,15 @@ h1, h2, .door h2 { font-family: var(--display); font-variation-settings: "SOFT" 
   max-width: 1080px; margin: 0 auto;
   padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 64px max(var(--gutter), env(safe-area-inset-left, 0px));
 }
-.banner {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
-  gap: 24px; align-items: center;
-  border-radius: 32px; padding: clamp(28px, 5vw, 48px); overflow: hidden;
+.banner { display: flex; align-items: center; gap: 20px; padding-top: 24px; }
+.chip {
+  flex: none; width: 76px; height: 76px; border-radius: 22px;
+  display: grid; place-items: center; padding: 12px; overflow: hidden;
 }
-.banner h1 { margin: 0; font-weight: 700; font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -.02em; }
-.banner p { margin: 10px 0 0; font-size: 20px; opacity: .8; }
-.banner svg { width: 100%; height: auto; overflow: visible; }
+.chip svg { width: 140%; max-width: none; height: auto; overflow: visible; }
+.chip.red svg { transform: translateY(-8px); }
+.banner h1 { margin: 0; font-weight: 700; font-size: clamp(36px, 5vw, 48px); line-height: 1; letter-spacing: -.02em; }
+.banner p { margin: 6px 0 0; font-size: 17px; color: var(--soft); }
 
 .prose { max-width: 66ch; margin-top: 48px; }
 .prose h2 { font-weight: 700; font-size: 30px; line-height: 1.1; margin: 48px 0 12px; }
@@ -145,8 +146,7 @@ h1, h2, .door h2 { font-family: var(--display); font-variation-settings: "SOFT" 
   .home { grid-template-columns: 1fr; }
   .door { padding: 18px; border-radius: 22px; }
   .door h2 { font-size: 24px; }
-  .banner { grid-template-columns: 1fr; }
-  .banner svg { max-width: 240px; order: -1; }
+  .chip { width: 60px; height: 60px; border-radius: 18px; padding: 10px; }
 }
 @media (max-width: 380px) {
   .doors { gap: 10px; }

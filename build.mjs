@@ -152,9 +152,9 @@ const pageBody = (p) => `<header class="bar">
   <nav>${pages.map((x) => `<a href="/${x.slug}"${x.slug === p.slug ? ' aria-current="page"' : ""}>${esc(x.title)}</a>`).join("")}</nav>
 </header>
 <main class="page">
-  <section class="banner ${p.tone}">
+  <section class="banner">
+    <span class="chip ${p.tone}">${p.art}</span>
     <div><h1>${esc(p.title)}</h1><p>${esc(p.blurb)}</p></div>
-    ${p.art}
   </section>
   <article class="prose">
 ${md(p.body)}
@@ -171,6 +171,6 @@ const desc = `${name}: ${home.body.replace(/\*\*/g, "")}`;
 write("index.html", shell({ title: `Hi, I'm ${name}`, desc, body: homeBody, cls: "is-home" }));
 for (const p of pages)
   write(`${p.slug}.html`, shell({ title: `${p.title} | ${name}`, desc: p.blurb || desc, body: pageBody(p), cls: "is-page", path: `/${p.slug}` }));
-write("404.html", shell({ title: `Not found | ${name}`, desc, cls: "is-page", body: `<main class="page"><section class="banner red"><div><h1>Not here</h1><p>That page doesn't exist. <a href="/">Head home</a>.</p></div>${ART.quotes}</section></main>` }));
+write("404.html", shell({ title: `Not found | ${name}`, desc, cls: "is-page", body: `<main class="page"><section class="banner"><span class="chip red">${ART.quotes}</span><div><h1>Not here</h1><p>That page doesn't exist. <a href="/">Head home</a>.</p></div></section></main>` }));
 
 console.log(`built home + ${pages.length} pages -> dist/`);
