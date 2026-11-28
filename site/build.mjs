@@ -1,5 +1,5 @@
 // Zero-dependency static build: `node build.mjs` renders ./content into ./dist.
-// See AGENTS.md for how content is organized.
+// content/*.md -> pages, public/ -> copied as-is. Output goes to site/dist.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -164,8 +164,7 @@ ${md(p.body)}
 
 // ---------- write ----------
 fs.rmSync(OUT, { recursive: true, force: true });
-fs.cpSync(path.join(ROOT, "static"), OUT, { recursive: true });
-fs.cpSync(path.join(ROOT, "site"), OUT, { recursive: true });
+fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
 
 const desc = `${name}: ${home.body.replace(/\*\*/g, "")}`;
 write("index.html", shell({ title: `Hi, I'm ${name}`, desc, body: homeBody, cls: "is-home" }));

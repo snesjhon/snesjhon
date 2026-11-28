@@ -1,4 +1,4 @@
-<p align="center"><img src="./lib/logo.svg" alt="snesjhon" width="578"/></p>
+<p align="center"><img src="./site/public/logo.svg" alt="snesjhon" width="578"/></p>
 
 # Hello, I'm Jhonatan
 
