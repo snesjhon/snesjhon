@@ -20,3 +20,4 @@ node_modules
 personal/*
 ysk/platform/
 .claude
+dist/
